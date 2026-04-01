@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <taos-fragment><h1>TAOS - TEST</h1></taos-fragment>
+
+  <h2>Space 1</h2>
+  <div class="space">
+
+  </div>
+
+  <h2>Space 2</h2>
+  <div class="space">
+
+  </div>
+
+  <template id="test1Tpl">
+    <h3>
+      <span>Ceci est un test.</span>
+    </h3>
+    <span>test 1: ok</span>
+  </template>
+
+  <template id="test2Tpl">
+    <h3>
+      <span>Ceci est un autre test.</span>
+    </h3>
+    <span>test 2: ok</span>
+  </template>
+
+  <template>
+    <taos-fragment>
+      <h3>
+        <span>Ceci est encore un autre test.</span>
+      </h3>
+      <span>test 3: ?</span>
+    </taos-fragment>
+  </template>
+
+  <script type="module">
+    import { taosFragment } from './taos.js';
+
+    window.addEventListener('DOMContentLoaded', e => {
+      const tplEl1 = document.getElementById('test1Tpl');
+      const tplEl2 = document.getElementById('test2Tpl');
+      const frag = document.createElement(taosFragment);
+
+      setTimeout(() => {
+        frag.append(tplEl1);
+      }, 1000);
+
+      setTimeout(() => {
+        frag.append(tplEl2);
+      }, 10000);
+
+      const spaces = [...document.querySelectorAll('.space')];
+      let i = 0;
+      spaces[i].appendChild(frag);
+
+      setInterval(() => {
+        i = 2 - ++i;
+        spaces[i].appendChild(frag);
+      }, 2000);
+
+      setTimeout(() => {
+        frag.replaceWith();
+        setInterval(() => {
+          frag.replaceWith();
+        }, 2000);
+      }, 1000);
+    });
+
+  </script>
+</body>
+</html>
